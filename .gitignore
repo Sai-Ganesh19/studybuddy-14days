@@ -19,3 +19,6 @@ chroma_db/
 # OS
 .DS_Store
 Thumbs.db
+
+# Personal learning data
+data/
