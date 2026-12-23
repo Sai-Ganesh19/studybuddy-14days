@@ -27,10 +27,10 @@ Used the same three prompts for all models.
 
 | Prompt | GPT-OSS 120B | GPT-OSS 20B | Llama 3.2 |
 |---|---:|---:|---:|
-| Generative AI | 0.75 sec | 0.58 sec | 17.96 sec |
-| Compound interest | 1.81 sec | 1.26 sec | 55.78 sec |
-| Emergency fund | 2.76 sec | 1.51 sec | 24.50 sec |
-| Average | 1.77 sec | 1.12 sec | 32.75 sec |
+| Generative AI | 0.70 sec | 0.58 sec | 5.02 sec |
+| Compound interest | 1.47 sec | 1.25 sec | 24.15 sec |
+| Emergency fund | 2.43 sec | 1.53 sec | 22.90 sec |
+| Average | 1.53 sec | 1.12 sec | 17.36 sec |
 
 ## 4. Answer quality evaluation
 
@@ -45,10 +45,10 @@ My initial subjective evaluation (out of 5):
 ## 5. Observations
 
 - GPT-OSS 20B was the fastest in my experiment.
-- GPT-OSS 120B provided detailed explanations and structured answers.
+- GPT-OSS 120B provided detailed and structured answers.
 - Llama 3.2 successfully ran locally through Ollama.
-- Local Llama 3.2 was slower on my laptop.
-- Cloud models were faster in this experiment.
+- Llama 3.2 was slower than the Groq models in my experiment.
+- Cloud-based inference was faster in this test.
 - Llama 3.2 did not consistently follow the requested three-line format.
 
 ## 6. Tools and packages
