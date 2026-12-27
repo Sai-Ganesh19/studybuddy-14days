@@ -34,6 +34,14 @@ As the project develops, FinanceBuddy will use AI agents, document-based researc
 
 Build an AI-powered learning agent that can explain financial concepts, retrieve information from trusted educational documents, generate quizzes and support a user's learning progress.
 
+## FinanceBuddy Web App
+
+A personal finance learning assistant built with Streamlit, LangChain and Groq.
+
+### App Preview
+
+![FinanceBuddy App](images/financebuddy.png)
+
 **Disclaimer:** FinanceBuddy is an educational project, not a financial advisor. It will focus on financial literacy rather than personalised investment recommendations.
 
 ---
