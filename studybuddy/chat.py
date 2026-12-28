@@ -28,7 +28,7 @@ def chat(history, user_text):
     # Store the AI's response
     history.append(reply)
 
-    # Keep only the last four messages
-    history = history[-4:]
+    # Keep only the last ten messages
+    history = history[-10:]
 
     return reply.content, history
