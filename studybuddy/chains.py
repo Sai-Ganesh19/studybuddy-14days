@@ -4,6 +4,7 @@ from langchain_core.output_parsers import StrOutputParser
 
 from studybuddy.llm import get_llm
 from studybuddy.schemas import FlashcardSet, QuizSet
+import time
 
 # Get the configured language model
 llm = get_llm()
@@ -61,3 +62,62 @@ def make_quiz(topic: str):
     - correct_index must identify the correct option.
     """
     return quiz_maker.invoke(prompt)
+
+
+
+
+
+
+def summarise_chain(text, progress_callback=None):
+    """Summarise document text using the local Ollama model."""
+
+    from langchain_ollama import ChatOllama
+
+    local_llm = ChatOllama(
+        model="llama3.2",
+        temperature=0
+    )
+
+    prompt = ChatPromptTemplate.from_template(
+        "You are a financial education assistant. "
+        "Summarise the following financial learning material "
+        "for a beginner in simple English using clear bullet points. "
+        "Include important concepts and avoid inventing information:\n\n{text}"
+    )
+
+    chain = prompt | local_llm | StrOutputParser()
+
+    chunk_size = 6000
+
+    chunks = [
+        text[i:i + chunk_size]
+        for i in range(0, len(text), chunk_size)
+    ]
+
+    total_steps = len(chunks) + 1
+    summaries = []
+
+    # Map: Summarise each chunk
+    for i, chunk in enumerate(chunks):
+        print(f"Summarising chunk {i + 1}/{len(chunks)}...")
+
+        summary = chain.invoke({"text": chunk})
+        summaries.append(summary)
+
+        if progress_callback:
+            progress_callback(
+                i + 1, total_steps, "Reading documents"
+            )
+
+    # Reduce: Combine all chunk summaries in one final call
+    print("Combining summaries...")
+
+    combined_text = "\n\n".join(summaries)
+    final_summary = chain.invoke({"text": combined_text})
+
+    if progress_callback:
+        progress_callback(
+            total_steps, total_steps, "Final summary"
+        )
+
+    return final_summary

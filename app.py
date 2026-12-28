@@ -2,7 +2,8 @@
 import streamlit as st
 
 from studybuddy.chat import chat
-from studybuddy.chains import study_chain, make_flashcards
+from studybuddy.chains import study_chain, make_flashcards, summarise_chain
+from studybuddy.loaders import load_all
 
 
 # --------------------------------
@@ -142,10 +143,7 @@ h1, h2, h3 {
     border-radius: 12px;
 }
 
-/* Hide Streamlit toolbar */
-[data-testid="stToolbar"] {
-    display: none;
-}
+
 
 /* Hide Deploy button */
 .stAppDeployButton {
@@ -226,7 +224,7 @@ st.sidebar.caption("Your learning space")
 
 mode = st.sidebar.radio(
     "Choose your learning mode",
-    ["Chat", "Explain", "Flashcards"]
+    ["Chat", "Explain", "Flashcards", "Summarise my notes"]
 )
 
 
@@ -319,4 +317,51 @@ elif mode == "Flashcards":
 
         else:
             st.warning("Please enter a topic first.")
+
+
+# --------------------------------
+# Summarise my notes mode
+# --------------------------------
+
+elif mode == "Summarise my notes":
+
+    st.subheader("📚 Summarise My Notes")
+
+    st.write(
+        "FinanceBuddy will automatically find and summarise "
+        "the study materials available in its knowledge folder."
+    )
+
+    if st.button("Summarise my notes"):
+
+        documents = load_all("data")
+
+        st.info(f"FinanceBuddy found {len(documents)} document pages.")
+
+        text = "\n\n".join(
+            doc.page_content for doc in documents
+        )
+
+        progress_bar = st.progress(0)
+        status_text = st.empty()
+
+        def update_progress(current, total, stage):
+            progress_bar.progress(current / total)
+            status_text.write(
+                f"{stage}: {current}/{total} chunks completed"
+            )
+
+        with st.spinner(
+            "FinanceBuddy is reading and summarising your documents..."
+        ):
+            summary = summarise_chain(
+                text,
+                progress_callback=update_progress
+            )
+
+        progress_bar.progress(1.0)
+        status_text.success("All documents summarised!")
+
+        st.markdown("### Your Notes Summary")
+        st.write(summary)
 
