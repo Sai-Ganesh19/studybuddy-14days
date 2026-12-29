@@ -26,14 +26,14 @@ def cosine_similarity(a, b):
 
 
 # Compare every unique pair of sentences
+names = ["Budget", "Saving", "Inflation", "Football", "Plants", "Recipe"]
+
 print("\n--- COSINE SIMILARITY RESULTS ---")
 
 for i in range(len(sentences)):
     for j in range(i + 1, len(sentences)):
         score = cosine_similarity(vectors[i], vectors[j])
-
-        print(f"\nSentence {i + 1} vs Sentence {j + 1}")
-        print(f"Similarity: {score:.3f}")
+        print(f"{names[i]} vs {names[j]}: {score:.3f}")
 
 
 
