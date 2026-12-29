@@ -6,3 +6,7 @@ streamlit==1.69.0
 langchain-community
 pypdf
 beautifulsoup4
+langchain-text-splitters
+langchain-huggingface
+numpy
+sentence-transformers
