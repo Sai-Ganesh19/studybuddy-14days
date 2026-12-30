@@ -10,3 +10,4 @@ langchain-text-splitters
 langchain-huggingface
 numpy
 sentence-transformers
+langchain-chroma

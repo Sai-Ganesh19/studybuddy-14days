@@ -25,3 +25,4 @@ data/*
 !data/finance_notes.txt
 !data/sebi_introduction_to_mutual_funds.pdf
 !data/web_sources.txt
+chroma_db/
