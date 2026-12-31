@@ -4,7 +4,17 @@ import streamlit as st
 from studybuddy.chat import chat
 from studybuddy.chains import study_chain, make_flashcards, summarise_chain
 from studybuddy.loaders import load_all
+from studybuddy.kb import build_index
+from studybuddy.rag import create_rag_chain
 
+
+@st.cache_resource
+def get_rag_components():
+    documents = load_all("data")
+    store = build_index(documents)
+    rag_chain, retriever = create_rag_chain(store)
+
+    return rag_chain, retriever
 
 # --------------------------------
 # Page configuration
@@ -224,7 +234,7 @@ st.sidebar.caption("Your learning space")
 
 mode = st.sidebar.radio(
     "Choose your learning mode",
-    ["Chat", "Explain", "Flashcards", "Summarise my notes"]
+    ["Chat", "Explain", "Flashcards", "Summarise my notes", "Ask my notes"]
 )
 
 
@@ -364,4 +374,85 @@ elif mode == "Summarise my notes":
 
         st.markdown("### Your Notes Summary")
         st.write(summary)
+
+
+
+# --------------------------------
+# Ask my notes mode
+# --------------------------------
+
+
+elif mode == "Ask my notes":
+
+    st.subheader("🔎 Ask My Notes")
+
+    st.write(
+        "Ask questions about your study materials. "
+        "FinanceBuddy will answer using your notes and show the sources."
+    )
+
+    question = st.text_input(
+        "Enter your question:",
+        placeholder="What are mutual funds?"
+    )
+
+    if st.button("Get Answer"):
+
+        if question.strip():
+
+            try:
+                with st.spinner("Searching your notes and preparing an answer..."):
+
+                    rag_chain, retriever = get_rag_components()
+
+                    answer = rag_chain.invoke(question)
+
+                    sources = retriever.invoke(question)
+
+                st.markdown("### Answer")
+                st.write(answer)
+
+                if answer.strip().startswith(
+                    "I don't know from these notes."
+                ):
+
+                    st.info("No supporting source found in your notes.")
+
+                else:
+
+                    st.markdown("### Sources")
+
+                    with st.expander(
+                        "View retrieved sources",
+                        expanded=True
+                    ):
+
+                        seen_sources = set()
+
+                        for doc in sources:
+
+                            source = doc.metadata.get(
+                                "source", "Unknown"
+                            )
+
+                            page = doc.metadata.get("page", "N/A")
+
+                            source_key = (source, page)
+
+                            if source_key not in seen_sources:
+
+                                seen_sources.add(source_key)
+
+                                st.write(f"**File:** {source}")
+                                st.write(f"**Page:** {page}")
+                                st.write(doc.page_content)
+                                st.divider()
+
+            except Exception as e:
+                st.error(f"Something went wrong: {e}")
+
+        else:
+            st.warning("Please enter a question.")
+
+
 
