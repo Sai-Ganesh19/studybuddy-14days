@@ -42,3 +42,8 @@ Successfully generated exactly 3 beginner-friendly bullet points explaining Tran
 ## Key Takeaway
 
 Today I learned how to connect APIs, transform JSON data, use expressions, and integrate an LLM into a visual workflow using n8n.
+## Workflow Screenshot
+
+The screenshot below shows the complete n8n workflow with successful executions.
+
+![Day 12 n8n Workflow](../n8n/day12-workflow.png)
